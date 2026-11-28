@@ -1,0 +1,269 @@
+
+### 1. Application health
+GET http://localhost:8080/api/health
+
+### 2. Database health
+GET http://localhost:8080/api/health/database
+
+### 3. Create a project
+POST http://localhost:8080/api/projects
+Content-Type: application/json
+
+{
+  "name": "DevPilot AI",
+  "description": "AI-powered software engineering assistant",
+  "status": "ACTIVE"
+}
+
+### 4. Get all projects
+GET http://localhost:8080/api/projects
+
+### 5. Get one project
+GET http://localhost:8080/api/projects/2
+
+### 6. Update a project
+PUT http://localhost:8080/api/projects/2
+Content-Type: application/json
+
+{
+  "name": "DevPilot AI Platform",
+  "description": "AI-powered development platform",
+  "status": "ACTIVE"
+}
+
+### 7. Test validation
+POST http://localhost:8080/api/projects
+Content-Type: application/json
+
+{
+  "name": "",
+  "description": "Invalid test",
+  "status": "ACTIVE"
+}
+
+### 8. Delete a project
+DELETE http://localhost:8080/api/projects/1
+
+
+
+### 9. Get first page of projects
+GET http://localhost:8080/api/projects/page?page=0&size=5
+
+### 10. Get second page of projects
+GET http://localhost:8080/api/projects/page?page=1&size=5
+
+### 11. Sort projects by name
+GET http://localhost:8080/api/projects/page?page=0&size=5&sort=name,asc
+
+
+
+### 12. Get first page of projects
+GET http://localhost:8080/api/projects/page?page=0&size=5
+
+### 13. Sort projects by name (ascending)
+GET http://localhost:8080/api/projects/page?page=0&size=5&sort=name,asc
+
+### 14. Search projects by name
+GET http://localhost:8080/api/projects/page?name=DevPilot&page=0&size=5
+
+### 15. Filter projects by status
+GET http://localhost:8080/api/projects/page?status=ACTIVE&page=0&size=5
+
+### 16. Search by name and status
+GET http://localhost:8080/api/projects/page?name=DevPilot&status=ACTIVE&page=0&size=5
+
+### 17. Search with no matching result
+GET http://localhost:8080/api/projects/page?name=NoSuchProject&page=0&size=5
+
+
+### 18. Search projects by name
+GET http://localhost:8080/api/projects/page?name=DevPilot
+
+### 19. Filter projects by status
+GET http://localhost:8080/api/projects/page?status=ACTIVE
+
+### 20. Search by name and status
+GET http://localhost:8080/api/projects/page?name=DevPilot&status=ACTIVE
+
+### 21. Search with pagination
+GET http://localhost:8080/api/projects/page?name=DevPilot&page=0&size=5
+
+### 22. Search, filter and sort
+GET http://localhost:8080/api/projects/page?name=DevPilot&status=ACTIVE&page=0&size=5&sort=name,asc
+
+
+### 23. Create an issue
+POST http://localhost:8080/api/issues
+Content-Type: application/json
+
+{
+  "title": "Fix project search bug",
+  "description": "Investigate incorrect search results",
+  "priority": "HIGH",
+  "status": "OPEN",
+  "projectId": 2
+}
+
+### 24. Get all issues
+GET http://localhost:8080/api/issues
+
+### 25. Get one issue
+GET http://localhost:8080/api/issues/1
+
+### 26. Get issues for a project
+GET http://localhost:8080/api/issues/project/2
+
+### 27. Update an issue
+PUT http://localhost:8080/api/issues/1
+Content-Type: application/json
+
+{
+  "title": "Fix project search bug",
+  "description": "Search results have been investigated",
+  "priority": "MEDIUM",
+  "status": "IN_PROGRESS",
+  "projectId": 2
+}
+
+### 28. Delete an issue
+DELETE http://localhost:8080/api/issues/1
+
+
+### 29. Test project not found
+GET http://localhost:8080/api/projects/99999
+
+### 30. Test global validation handler
+POST http://localhost:8080/api/projects
+Content-Type: application/json
+
+{
+  "name": "",
+  "description": "Testing global exception handler",
+  "status": "ACTIVE"
+}
+
+
+### 31. Test multiple validation errors
+POST http://localhost:8080/api/projects
+Content-Type: application/json
+
+{
+  "name": "",
+  "description": "Testing multiple validation errors",
+  "status": ""
+}
+
+### 32. Test duplicate project name
+POST http://localhost:8080/api/projects
+Content-Type: application/json
+
+{
+  "name": "DevPilot AI",
+  "description": "Testing duplicate project name",
+  "status": "ACTIVE"
+}
+
+### 33. Test duplicate project name during update
+PUT http://localhost:8080/api/projects/2
+Content-Type: application/json
+
+{
+  "name": "DevPilot AI",
+  "description": "Testing duplicate update",
+  "status": "ACTIVE"
+}
+
+### 34. Test update with same project name
+PUT http://localhost:8080/api/projects/2
+Content-Type: application/json
+
+{
+  "name": "DevPilot AI Platform",
+  "description": "Updated project description",
+  "status": "ACTIVE"
+}
+
+### 35. Prevent deleting project with linked issues
+DELETE http://localhost:8080/api/projects/2
+
+### 36. Test invalid project status
+POST http://localhost:8080/api/projects
+Content-Type: application/json
+
+{
+  "name": "Testing Invalid Status",
+  "description": "Testing project status validation",
+  "status": "COMPLETED"
+}
+
+### 37. Test lowercase project status
+POST http://localhost:8080/api/projects
+Content-Type: application/json
+
+{
+  "name": "Testing Lowercase Status",
+  "description": "Testing lowercase status",
+  "status": "active"
+}
+
+### 38. Test description length validation
+POST http://localhost:8080/api/projects
+Content-Type: application/json
+
+{
+  "name": "Testing Description Length",
+  "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Earum porro sapiente tempore magni nostrum fugiat ducimus iste ipsam quod fugit. Libero provident aliquid qui accusamus quidem enim dolor at incidunt, explicabo porro autem hic deleniti, commodi quam nam, fuga iste rem possimus deserunt sapiente suscipit totam unde. Reiciendis quae quod commodi ex fuga omnis dolore fugit velit, sapiente, atque dolores deserunt sunt, aliquid aperiam iure est quaerat veritatis? Ad voluptatum dolor illo dolorum, qui tempora at rerum nulla necessitatibus similique quidem quaerat ducimus corporis velit excepturi cumque repellat reprehenderit accusamus natus! Voluptatibus ad consequuntur porro voluptates cum aperiam, nihil dolorem possimus veritatis, quos facilis voluptatum harum error vitae voluptas sequi temporibus fugit, praesentium nobis reiciendis sit reprehenderit deserunt ipsum. Modi reiciendis non ex corrupti alias facilis iusto, dolorum laboriosam cupiditate! Eaque nulla omnis maxime molestiae ea alias nesciunt officia provident minima, quo porro consectetur perferendis cum eos, odit non illum praesentium! Unde dolore animi magni atque alias ullam vero repudiandae error, impedit reiciendis itaque modi dolorem eligendi aspernatur voluptates, magnam voluptatum amet minima vel? Quisquam temporibus harum officia facere explicabo accusantium aspernatur earum provident aut natus molestias unde et omnis iure nostrum, quia esse ratione ea quidem totam rem ullam. Quam quo eum itaque quia placeat impedit commodi, beatae, consectetur in omnis non illo, earum quod. Quis, quidem eligendi? Expedita porro sequi repellendus, cumque odio totam deserunt ducimus, id fugiat eligendi commodi. Sequi quisquam placeat, at suscipit itaque doloremque omnis ullam obcaecati alias eum minima cum? Commodi sequi expedita nihil, explicabo ut omnis aperiam esse illum magnam ducimus, distinctio quibusdam odio, quis eius quisquam hic corrupti reiciendis pariatur velit fuga iste consequatur debitis. Architecto facilis optio et recusandae expedita corporis delectus odit perspiciatis. Laboriosam quaerat quisquam provident tempore commodi molestiae doloribus, veritatis quo delectus, harum omnis expedita, distinctio quas laborum. Exercitationem dolorem necessitatibus architecto inventore, mollitia optio modi iure ad ipsa sunt aliquid vel debitis enim sequi quam praesentium magni quidem? In eos officiis et eum rem! Incidunt commodi vero laudantium nesciunt quam! Sequi facilis vero ullam maiores dignissimos quaerat qui quod officiis minima vitae voluptates a error, tempora sapiente et beatae incidunt eos odio ut deserunt illum fugit obcaecati tenetur quae. Aut ab, doloribus vel ipsum cupiditate, eius repellat labore qui possimus necessitatibus velit corporis porro, minus officiis earum natus eveniet tenetur similique minima sequi. Itaque animi corporis sit assumenda veritatis quidem officiis dignissimos tempore excepturi maxime, fuga sunt, commodi cum aut repellat magnam voluptatum odio beatae facere, nostrum quam illum. Neque, aut voluptas suscipit dicta dolorem velit quibusdam odio dolore aperiam quisquam vero facere perferendis illum in tempora, numquam repellat. Vitae temporibus illum, voluptatum doloremque nihil soluta cupiditate saepe blanditiis quos debitis nam beatae et, aliquam inventore ipsum accusamus eius, aliquid ducimus nisi aspernatur consequuntur. Illo fugiat corporis aliquid tenetur vel beatae, ipsum libero corrupti veniam quibusdam placeat et, mollitia modi pariatur tempora nostrum dicta. Voluptates dolores harum deserunt reiciendis obcaecati, hic pariatur corporis iusto? Earum cupiditate optio est neque quam doloremque blanditiis iure in, et ipsa sequi fugiat, libero temporibus reprehenderit eveniet necessitatibus nulla similique accusantium at sit iste sunt alias saepe! At fugit sapiente, expedita necessitatibus quas voluptatum fugiat error! Suscipit dignissimos molestiae nisi dolor, recusandae reiciendis nesciunt quasi id magnam dolorem necessitatibus eaque odio ipsum voluptas provident quod doloribus corporis cumque totam, iusto aliquid unde aspernatur ducimus magni! Ipsa, impedit voluptas corporis et non nam? Optio dolorem porro fugiat repellendus ex, vitae eligendi illo est praesentium beatae exercitationem doloribus mollitia pariatur voluptatibus rem sint alias nostrum aut itaque non voluptate quod consequatur fuga deleniti? Alias distinctio perspiciatis qui iure saepe. Quae dolores neque illum consequatur sed possimus officia omnis ducimus. Magnam odio officiis quis dignissimos repellat ab, atque numquam dolorum expedita cum aut quam vel quaerat iure iste cupiditate nulla impedit consectetur perferendis perspiciatis excepturi iusto id voluptatum. Praesentium eius cum, inventore quo saepe esse facere beatae magnam totam? Tempore repudiandae reprehenderit quam facere autem. Eligendi itaque perspiciatis eos quaerat, hic nostrum eum error exercitationem, modi, sit nobis soluta atque placeat incidunt unde dolorem quibusdam suscipit! Harum, animi. Expedita voluptas temporibus tempora quia dolorem, velit omnis aperiam! Laudantium enim, modi quas molestiae quia qui. Tempore est odio, iusto voluptatibus incidunt, blanditiis autem facilis nemo accusamus pariatur beatae, voluptatum repudiandae ea nobis? Quisquam nisi placeat sit nobis possimus maxime. Voluptate laboriosam molestias adipisci cumque dicta minima obcaecati dignissimos. Eaque corrupti nam molestias voluptates necessitatibus vero ad qui reiciendis, nostrum nemo. Omnis cupiditate at iste, quia autem fugit veniam temporibus et libero qui tempore perspiciatis, eius, sed laboriosam esse sequi nulla nostrum quibusdam eligendi sint molestiae blanditiis laborum corrupti illum! Voluptas ipsam repellat iure maiores vel eius adipisci optio animi explicabo aspernatur totam dolores temporibus, laudantium doloribus ducimus reiciendis ipsum facere accusamus amet vitae! Possimus aliquid tempore facilis, culpa voluptatem repudiandae, soluta laborum accusamus at, itaque asperiores esse eligendi? Vel earum voluptate minima ut. Doloribus ipsum voluptate velit, in sed vel laborum unde beatae, harum iure enim, vitae voluptatem animi accusantium tempora corrupti quod inventore dolorem id possimus dicta. Doloribus officia inventore quibusdam repellendus molestias! Sit fugiat vel illum a sequi ducimus repellendus. Odio voluptas in eveniet illum, impedit fugit atque at delectus esse obcaecati sed veniam rerum non hic corrupti quisquam voluptatibus! Beatae non dignissimos incidunt vitae molestiae quas dolores, velit aspernatur, quasi eos, quidem ipsam inventore enim? Velit, facere laboriosam consequuntur excepturi quisquam libero, repudiandae quia architecto rem veritatis asperiores. Atque necessitatibus aspernatur esse labore, harum vero sapiente. Nisi, accusantium magnam harum earum dicta consequatur aut provident totam velit atque dolores reprehenderit, facere et sed eos veritatis nam porro laboriosam. Placeat praesentium nostrum unde asperiores dolore earum excepturi voluptates officiis a! Hic, voluptatum et. Sit omnis eveniet ullam? Pariatur quasi similique neque temporibus eveniet. Eos dignissimos adipisci velit, distinctio assumenda impedit nulla possimus sequi vitae inventore, modi voluptatibus saepe quas a sunt similique, unde libero sint dolor vel? Perspiciatis numquam pariatur doloremque optio, nobis aspernatur quos tempore excepturi vitae, nostrum quisquam ea aperiam id ipsa, eum impedit minus repudiandae? Sed, tenetur. Perspiciatis saepe consectetur laboriosam dignissimos porro.",
+  "status": "ACTIVE"
+}
+
+
+### 39. Create issue for duplicate test
+POST http://localhost:8080/api/issues
+Content-Type: application/json
+
+{
+  "title": "Duplicate Prevention Test",
+  "description": "First issue for duplicate testing",
+  "priority": "HIGH",
+  "status": "OPEN",
+  "projectId": 2
+}
+
+
+### 40. Test duplicate issue title
+POST http://localhost:8080/api/issues
+Content-Type: application/json
+
+{
+  "title": "Duplicate Prevention Test",
+  "description": "This should be rejected",
+  "priority": "MEDIUM",
+  "status": "OPEN",
+  "projectId": 2
+}
+
+
+### 41. Test case-insensitive duplicate
+POST http://localhost:8080/api/issues
+Content-Type: application/json
+
+{
+  "title": "DUPLICATE PREVENTION TEST",
+  "description": "Testing uppercase duplicate",
+  "priority": "LOW",
+  "status": "OPEN",
+  "projectId": 2
+}
+
+
+### 42. Same title in another project
+POST http://localhost:8080/api/issues
+Content-Type: application/json
+
+{
+  "title": "Duplicate Prevention Test",
+  "description": "Same title but different project",
+  "priority": "MEDIUM",
+  "status": "OPEN",
+  "projectId": 3
+}
